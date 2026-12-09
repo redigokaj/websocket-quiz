@@ -1,0 +1,9 @@
+# Build context for nginx/Dockerfile is the repository root.
+**/node_modules
+**/dist
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.env
+**/.env.*
+.git

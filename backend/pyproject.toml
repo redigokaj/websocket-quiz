@@ -1,0 +1,22 @@
+[project]
+name = "websocket-quiz-backend"
+version = "0.1.0"
+description = "Real-time quiz game backend (FastAPI + WebSockets)"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "redis>=5.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "httpx>=0.27",
+    "fakeredis[lua]>=2.26",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore:Using `httpx` with"]

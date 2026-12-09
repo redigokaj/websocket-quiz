@@ -1,0 +1,54 @@
+name: websocket-quiz
+
+# Shared settings for every backend instance.
+x-backend: &backend
+  build: ./backend
+  restart: unless-stopped
+  depends_on:
+    redis:
+      condition: service_healthy
+
+x-backend-env: &backend-env
+  REDIS_URL: redis://redis:6379/0
+  GAME_MAX_IDLE_SECONDS: "21600"
+
+services:
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend-1:
+    <<: *backend
+    environment:
+      <<: *backend-env
+      INSTANCE_ID: backend-1
+
+  backend-2:
+    <<: *backend
+    environment:
+      <<: *backend-env
+      INSTANCE_ID: backend-2
+
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:80"
+    depends_on:
+      backend-1:
+        condition: service_healthy
+      backend-2:
+        condition: service_healthy
+
+volumes:
+  redis-data:
