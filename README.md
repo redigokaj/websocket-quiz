@@ -7,6 +7,23 @@ A real-time quiz game with one presenter and many players.
 - **nginx/**: serves the built frontend and load-balances `/api` and `/ws` across the backends with round robin.
 - **docker-compose.yml**: Redis, two backend instances and nginx.
 
+## Screenshots
+
+Click a screenshot to open it at full size.
+
+<table>
+  <tr>
+    <td align="center"><a href="docs/screenshots/presenter-create-game.png"><img src="docs/screenshots/presenter-create-game.png" width="240" alt="Presenter building a quiz"></a><br><sub>Create a quiz</sub></td>
+    <td align="center"><a href="docs/screenshots/presenter-lobby.png"><img src="docs/screenshots/presenter-lobby.png" width="240" alt="Lobby with game code, QR code and joined players"></a><br><sub>Lobby: code, QR code and players</sub></td>
+    <td align="center"><a href="docs/screenshots/presenter-live-question.png"><img src="docs/screenshots/presenter-live-question.png" width="240" alt="Presenter showing a live question with timer"></a><br><sub>Live question (presenter)</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="docs/screenshots/players.png"><img src="docs/screenshots/players.png" width="240" alt="Three players answering on their own screens"></a><br><sub>Players answering</sub></td>
+    <td align="center"><a href="docs/screenshots/presenter-result.png"><img src="docs/screenshots/presenter-result.png" width="240" alt="Final results podium and leaderboard"></a><br><sub>Final results</sub></td>
+    <td></td>
+  </tr>
+</table>
+
 ## Run with Docker (scalable setup)
 
 ```bash
